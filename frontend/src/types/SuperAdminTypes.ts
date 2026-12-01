@@ -32,3 +32,15 @@ export type TicketTrackerRequest = {
     page: number;
     limit: number;
 }
+
+/**searchClientService */
+export type SearchClientResponse = {
+    _id: string
+    firstName: string
+    lastName: string
+    userName: string
+    officeCode: string
+    status: string
+    role: string
+    createdAt: string
+};

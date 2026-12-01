@@ -1,6 +1,7 @@
 import type { 
     TicketTrackerRequest,
-    TicketTrackerResponse
+    TicketTrackerResponse,
+    SearchClientResponse,
 } from '../types/SuperAdminTypes'
 
 // export const getSuperAdminClientService = async (clientId: string): Promise<SuperAdminClientResponse> => {
@@ -42,6 +43,26 @@ export const getSuperAdminTicketTrackerService = async (request: TicketTrackerRe
         return res.json();
     } catch (err) {
         console.error('Failed to retrieve ticket tracker on service.', err);
+        throw err;
+    }
+}
+
+export const searchClientService = async(searchTerm: string): Promise<SearchClientResponse[]> => {
+    try {
+        const res = await fetch(
+            `${import.meta.env.VITE_API_URL}/api/superadmin/clients?search=${encodeURIComponent(searchTerm)}`,
+            {
+                credentials: "include",
+            }
+        )
+
+        if (!res.ok) {
+            throw new Error((await res.json()).message || "Failed to search client on service");
+        }
+
+        return res.json();
+    } catch (err) {
+        console.error('Failed to search client on service.', err);
         throw err;
     }
 }

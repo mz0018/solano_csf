@@ -1,14 +1,17 @@
 import { useState } from "react"
+// import { useSearchClient } from "../../../hooks/useSearchClient"
+import { RotateCcw } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "../../../ui/form/Buttons"
-import { useSearchClient } from "../../../hooks/useSearchClient"
-import { ErrorText } from "../../../ui/form/ErrorText"
-import { RotateCcw } from "lucide-react"
 import { TableUI } from "../../../ui/form/TableUI"
+import { ErrorText } from "../../../ui/form/ErrorText"
 import { AdminResponsiveContainer } from "../../../ui/form/AdminResponsiveContainer"
+import { useQueryGetClientsBySearchHook } from "../../../hooks/super_admin/useQueryGetClientsBySearchHook"
 
 const ResetPassword = () => {
-    const { setSearch, search, results, isLoading, isFetching, error } = useSearchClient()
+    // const { setSearch, search, results, isLoading, isFetching, error } = useSearchClient()
+    const [search, setSearch] = useState("")
+    const { data: searchResults, isLoading: isSearchLoading, isFetching: isSearchFetching, error: searchError } = useQueryGetClientsBySearchHook(search);
 
     const navigate = useNavigate()
 
@@ -113,8 +116,8 @@ const ResetPassword = () => {
                     />
                 </div>
 
-                {error && (
-                    <ErrorText message={(error as Error).message} />
+                {searchError && (
+                    <ErrorText message={(searchError as Error).message} />
                 )}
 
                 {/* Table */}
@@ -141,7 +144,7 @@ const ResetPassword = () => {
                         </thead>
 
                         <tbody>
-                            {isLoading || isFetching ? (
+                            {isSearchLoading || isSearchFetching ? (
                                 <tr>
                                     <td
                                         colSpan={2}
@@ -150,7 +153,7 @@ const ResetPassword = () => {
                                         Loading...
                                     </td>
                                 </tr>
-                            ) : results.length === 0 ? (
+                            ) : searchResults?.length === 0 ? (
                                 <tr>
                                     <td
                                         colSpan={2}
@@ -160,7 +163,7 @@ const ResetPassword = () => {
                                     </td>
                                 </tr>
                             ) : (
-                                results.map((client) => (
+                                searchResults?.map((client) => (
                                     <tr
                                         key={client._id}
                                         className="border-b border-gray-100 hover:bg-gray-50"
