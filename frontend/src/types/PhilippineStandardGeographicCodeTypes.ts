@@ -3,3 +3,7 @@ export type PSGCodeRequest = {
     provinceCode: string;
     municipalityCode: string;
 }
+
+export type PSGCDropdownProps = {
+    setAddressDetail: (value: string) => void;
+}

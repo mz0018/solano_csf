@@ -1,12 +1,13 @@
-import { CsfFormUI } from "../ui/form/CsfFormUI"
+import { useState } from "react";
 import { Input } from "../ui/form/Input"
 import { Select } from "../ui/form/Select"
-import { ArrowLeft, ArrowRightToLine } from "lucide-react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFeedback } from "../hooks/useFeedback";
 import { Barangays } from "../utils/barangays";
-import { PSGCDropdown } from "../helper/PSGCDropdown";
+import { CsfFormUI } from "../ui/form/CsfFormUI"
+import { useFeedback } from "../hooks/useFeedback";
+import { ArrowLeft, ArrowRightToLine } from "lucide-react";
+import { PhilippineStandardGeographicCodeDropdown } from "../components/Dropdowns/PhilippineStandardGeographicCodeDropdown";
+
 import type { FeedbackFormButtons } from "../types/ClientFeedbackTypes";
 
 export const AddressForm = ({ onNext, onBack }: Pick<FeedbackFormButtons, "onNext" | "onBack">) => {
@@ -64,9 +65,8 @@ export const AddressForm = ({ onNext, onBack }: Pick<FeedbackFormButtons, "onNex
                 )}
 
                 {selected === "Outside Solano" && (
-                    <PSGCDropdown 
-                        setAddressDetail={setAddressDetail} 
-                    />
+                    // <PSGCDropdown setAddressDetail={setAddressDetail} />
+                    <PhilippineStandardGeographicCodeDropdown setAddressDetail={setAddressDetail} />
                 )}
 
                 <div className="flex justify-between mt-8">
