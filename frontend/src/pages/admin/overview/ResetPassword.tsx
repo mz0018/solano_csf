@@ -6,57 +6,32 @@ import { TableUI } from "../../../ui/form/TableUI"
 import { ErrorText } from "../../../ui/form/ErrorText"
 import { AdminResponsiveContainer } from "../../../ui/form/AdminResponsiveContainer"
 import { useQueryGetClientsBySearchHook } from "../../../hooks/super_admin/useQueryGetClientsBySearchHook"
+import { useMutateUpdateClientStatusHook } from "../../../hooks/super_admin/useMutateUpdateClientStatusHook"
 import { useMutateResetClientPasswordHook } from "../../../hooks/super_admin/useMutateResetClientPasswordHook"
 
 const ResetPassword = () => {
     const navigate = useNavigate();
 
     const [search, setSearch] = useState<string>("");
-    const { data: searchResults, isLoading: isSearchLoading, isFetching: isSearchFetching, error: searchError } = useQueryGetClientsBySearchHook(search);
+    const [clientStatuses, setClientStatuses] = useState<Record<string, string>>({})
 
     const { mutate: resetPassword } = useMutateResetClientPasswordHook();
+    const { mutate: updateClientStatus } = useMutateUpdateClientStatusHook();
+    const { data: searchResults, isLoading: isSearchLoading, isFetching: isSearchFetching, error: searchError } = useQueryGetClientsBySearchHook(search);
 
     const handleResetPassword = (clientId: string) => {
-        if (!confirm("Are you sure you want to reset this client's password?")) {
-            return
-        }
-
+        if (!confirm("Are you sure you want to reset this client's password?")) return;
         resetPassword(clientId);
     }
 
-    const [clientStatuses, setClientStatuses] = useState<Record<string, string>>({})
+    const handleToggleStatus = (clientId: string) => {
+        if (!confirm("Are you sure you want to continue?")) return;
 
-    const handleToggleStatus = async (clientId: string) => {
-        if (!confirm("Are you sure you want to continue?")) {
-            return
-        }
-
-        try {
-            const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/api/superadmin/client/status/${clientId}`,
-                {
-                    method: "POST",
-                    credentials: "include",
-                }
-            )
-
-            if (!response.ok) {
-                throw new Error("Failed to update status")
+        updateClientStatus(clientId, {
+            onSuccess: (data) => {
+                setClientStatuses(prev => ({ ...prev, [clientId]: data.status }))
             }
-
-            const data = await response.json()
-
-            console.log(data)
-
-            setClientStatuses(prev => ({
-                ...prev,
-                [clientId]: data.status
-            }))
-
-            alert(`Client status changed to ${data.status}.`)
-        } catch (err) {
-            alert((err as Error).message)
-        }
+        });
     }
 
     return (

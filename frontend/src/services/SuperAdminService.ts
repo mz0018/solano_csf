@@ -87,3 +87,24 @@ export const resetSuperAdminClientPasswordService = async (clientId: string) => 
         throw err;
     }
 }
+
+export const updateSuperAdminClientStatusService = async (clientId: string) => {
+    try {
+        const res = await fetch(
+            `${import.meta.env.VITE_API_URL}/api/superadmin/client/status/${clientId}`,
+            {
+                method: "POST",
+                credentials: "include",
+            }
+        )
+
+        if (!res.ok) {
+            throw new Error((await res.json()).message || "Failed to update client status on service");
+        }
+
+        return res.json();
+    } catch (err) {
+        console.error('Failed to update client status on service.', err);
+        throw err;
+    }
+}

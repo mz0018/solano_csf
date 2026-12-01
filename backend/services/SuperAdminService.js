@@ -94,7 +94,7 @@ class UserService {
         await client.save()
 
         return {
-            _id: client._id,
+            message: 'Client status updated successfully',
             status: client.status
         }
     }
