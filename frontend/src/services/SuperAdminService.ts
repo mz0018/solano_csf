@@ -47,7 +47,7 @@ export const getSuperAdminTicketTrackerService = async (request: TicketTrackerRe
     }
 }
 
-export const searchClientService = async(searchTerm: string): Promise<SearchClientResponse[]> => {
+export const searchSuperAdminClientService = async(searchTerm: string): Promise<SearchClientResponse[]> => {
     try {
         const res = await fetch(
             `${import.meta.env.VITE_API_URL}/api/superadmin/clients?search=${encodeURIComponent(searchTerm)}`,
@@ -63,6 +63,27 @@ export const searchClientService = async(searchTerm: string): Promise<SearchClie
         return res.json();
     } catch (err) {
         console.error('Failed to search client on service.', err);
+        throw err;
+    }
+}
+
+export const resetSuperAdminClientPasswordService = async (clientId: string) => {
+    try {
+        const res = await fetch(
+            `${import.meta.env.VITE_API_URL}/api/superadmin/password/reset/${clientId}`,
+            {
+            method: "POST",
+            credentials: "include",
+            }
+        )
+
+        if (!res.ok) {
+            throw new Error((await res.json()).message || "Failed to reset client password on service");
+        }
+
+        return res.json();
+    } catch (err) {
+        console.error('Failed to reset client password on service.', err);
         throw err;
     }
 }

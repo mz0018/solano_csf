@@ -1,5 +1,4 @@
 import { useState } from "react"
-// import { useSearchClient } from "../../../hooks/useSearchClient"
 import { RotateCcw } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "../../../ui/form/Buttons"
@@ -7,39 +6,25 @@ import { TableUI } from "../../../ui/form/TableUI"
 import { ErrorText } from "../../../ui/form/ErrorText"
 import { AdminResponsiveContainer } from "../../../ui/form/AdminResponsiveContainer"
 import { useQueryGetClientsBySearchHook } from "../../../hooks/super_admin/useQueryGetClientsBySearchHook"
+import { useMutateResetClientPasswordHook } from "../../../hooks/super_admin/useMutateResetClientPasswordHook"
 
 const ResetPassword = () => {
-    // const { setSearch, search, results, isLoading, isFetching, error } = useSearchClient()
-    const [search, setSearch] = useState("")
+    const navigate = useNavigate();
+
+    const [search, setSearch] = useState<string>("");
     const { data: searchResults, isLoading: isSearchLoading, isFetching: isSearchFetching, error: searchError } = useQueryGetClientsBySearchHook(search);
 
-    const navigate = useNavigate()
+    const { mutate: resetPassword } = useMutateResetClientPasswordHook();
 
-    const [clientStatuses, setClientStatuses] = useState<Record<string, string>>({})
-
-    const handleResetPassword = async (clientId: string) => {
+    const handleResetPassword = (clientId: string) => {
         if (!confirm("Are you sure you want to reset this client's password?")) {
             return
         }
 
-        try {
-            const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/api/superadmin/password/reset/${clientId}`,
-                {
-                method: "POST",
-                credentials: "include",
-                }
-            )
-
-            if (!response.ok) {
-                throw new Error("Failed to reset password")
-            }
-
-             alert("Password reset successfully. Default password: 12345678")
-        } catch (err) {
-            alert((err as Error).message)
-        }
+        resetPassword(clientId);
     }
+
+    const [clientStatuses, setClientStatuses] = useState<Record<string, string>>({})
 
     const handleToggleStatus = async (clientId: string) => {
         if (!confirm("Are you sure you want to continue?")) {

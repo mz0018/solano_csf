@@ -36,7 +36,9 @@ class UserService {
             })
         }
 
-        return true
+        return {
+            message: 'Password reset successfully',
+        }
     }
 
     async searchClient(clientName) {
