@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Input } from '../../ui/form/Input';
 import { Select } from '../../ui/form/Select';
 
 import { useQueryGetRegionListHook } from '../../hooks/PhilippineStandardGeographicCode/useQueryGetRegionListHook';
@@ -67,7 +68,7 @@ export const PhilippineStandardGeographicCodeDropdown = ({ setAddressDetail }: P
                     setMunicipalityCode("");
                     setBarangayCode("");
                 }
-            } 
+            }
         >
             <option value="">
                 {isProvinceListPending ? 'Loading Provinces...' : 'Select Province'}
@@ -81,39 +82,74 @@ export const PhilippineStandardGeographicCodeDropdown = ({ setAddressDetail }: P
         </Select>
 
         {/* MUNICIPALITY */}
-        <Select 
-            value={municipalityCode}
-            disabled={isMunicipalityListPending || !provinceCode}
-            onChange={
-                (e) => {
+        {municipalityList.length === 0 && !isMunicipalityListPending ? (
+            <Input
+                type="text"
+                placeholder="Enter Municipality Manually"
+                className="mt-1 w-full p-3"
+                value={municipalityCode}
+                onChange={(e) => setMunicipalityCode(e.target.value)}
+            />
+        ) : (
+            <Select
+                value={municipalityCode}
+                disabled={isMunicipalityListPending || !provinceCode}
+                onChange={(e) => {
                     setMunicipalityCode(e.target.value);
                     setBarangayCode("");
-                } 
-            }
-        >
-            <option value="">
-                {isMunicipalityListPending ? 'Loading Municipalities...' : 'Select Municipality'}
-            </option>
-
-            {municipalityList.map((municipality: { code: string; name: string; mun: number }) => (
-                <option key={municipality.code} value={municipality.mun}>
-                    {municipality.name}
+                }}
+            >
+                <option value="">
+                    {isMunicipalityListPending
+                        ? "Loading Municipalities..."
+                        : "Select Municipality"}
                 </option>
-            ))}
-        </Select>
+
+                {municipalityList.map((municipality: {
+                    code: string;
+                    name: string;
+                    mun: number;
+                }) => (
+                    <option key={municipality.code} value={municipality.mun}>
+                        {municipality.name}
+                    </option>
+                ))}
+            </Select>
+        )}
 
         {/* BARANGAY */}
-        <Select value={barangayCode} onChange={(e) => setBarangayCode(e.target.value)} disabled={isBarangayListPending || !municipalityCode}>
-            <option value="">
-                {isBarangayListPending ? 'Loading Barangays...' : 'Select Barangay'}
-            </option>
-
-            {barangayList.map((barangay: { code: string; name: string; bgy: number }) => (
-                <option key={barangay.code} value={barangay.bgy}>
-                    {barangay.name}
+        {barangayList.length === 0 && !isBarangayListPending ? (
+            <Input
+                type="text"
+                placeholder="Enter Barangay Manually"
+                className="mt-1 w-full p-3"
+                value={barangayCode}
+                onChange={(e) => setBarangayCode(e.target.value)}
+            />
+        ) : (
+            <Select
+                value={barangayCode}
+                onChange={(e) => setBarangayCode(e.target.value)}
+                disabled={isBarangayListPending || !municipalityCode}
+            >
+                <option value="">
+                    {isBarangayListPending
+                        ? 'Loading Barangays...'
+                        : 'Select Barangay'}
                 </option>
-            ))}
-        </Select>
+
+                {barangayList.map((barangay: {
+                    code: string;
+                    name: string;
+                    bgy: number;
+                }) => (
+                    <option key={barangay.code} value={barangay.bgy}>
+                        {barangay.name}
+                    </option>
+                ))}
+            </Select>
+        )}
+        
         </div>
     )
 }
