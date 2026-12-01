@@ -29,6 +29,7 @@ export type FeedbackRatingScale = {
 export type FeedbackFormResponse = {
   success?: boolean;
   queueNumber?: string;
+  message: string;
 }
 
 export interface FeedbackFormRequest {

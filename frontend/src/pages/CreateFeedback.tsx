@@ -1,23 +1,25 @@
 import { useState } from "react";
+import { useFeedback } from "../hooks/useFeedback";
+import { AddressForm } from "../forms/AddressForm";
+import { AgeGroupForm } from "../forms/AgeGroupForm";
 import { DearClientForm } from "../forms/DearClientForm";
 import { VerifyQueueForm } from "../forms/VerifyQueueForm";
-import { RespondentProfileForm } from "../forms/RespondentProfileForm";
-import { ServiceAssessmentForm } from "../forms/ServiceAssessmentForm";
 import { AffiliationForm } from "../forms/AffiliationForm";
-import { AgeGroupForm } from "../forms/AgeGroupForm";
-import { AddressForm } from "../forms/AddressForm";
-import { EmploymentStatusForm } from "../forms/EmploymentStatusForm";
+import { FeedbackProvider } from "../context/FeedbackContext";
 import { ServiceRatingForm } from "../forms/ServiceRatingsForm";
 import { OtherSuggestionForm } from "../forms/OtherSuggestionForm";
-import { FeedbackProvider } from "../context/FeedbackContext";
-import { useFeedback } from "../hooks/useFeedback";
-import { useClientHook } from "../hooks/client/useClientHook";
+import { EmploymentStatusForm } from "../forms/EmploymentStatusForm";
+import { RespondentProfileForm } from "../forms/RespondentProfileForm";
+import { ServiceAssessmentForm } from "../forms/ServiceAssessmentForm";
+import { useMutateSubmitClientFeedbackHook } from "../hooks/client/useMutateSubmitClientFeedbackHook";
+
 import type { FeedbackFormRequest } from "../types/ClientFeedbackTypes";
 
 const FeedbackFlow = () => {
     const [step, setStep] = useState<number>(0);
     const { formData, reset } = useFeedback();
-    const { isSubmittingFeedback, submitClientFeedbackHook } = useClientHook();
+
+    const { mutate: submitClientFeedback, isPending: isSubmittingFeedback } = useMutateSubmitClientFeedbackHook();
 
     return (
         <div className="min-h-screen flex items-center justify-center px-4">
@@ -88,7 +90,7 @@ const FeedbackFlow = () => {
                     onBack={() => setStep(8)}
                     isLoading={isSubmittingFeedback}
                     onSubmit={(comments) => {
-                        submitClientFeedbackHook({ ...formData, comments } as FeedbackFormRequest);
+                        submitClientFeedback({ ...formData, comments } as FeedbackFormRequest);
                         reset();
                         setStep(0);
                     }}

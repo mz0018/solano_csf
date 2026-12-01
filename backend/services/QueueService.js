@@ -100,7 +100,7 @@ class QueueService {
       global.io.to(`office:${officeCode}`).emit('ticket:used', { queueNumber, officeCode })
     }
 
-    return { success: true, queueNumber };
+    return { success: true, queueNumber, message:`${queueNumber} Feedback submitted successfully.` };
   }
   
 }
