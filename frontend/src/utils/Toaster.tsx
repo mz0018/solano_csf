@@ -1,10 +1,5 @@
 import { toast } from "sonner";
-import {
-  CircleCheckBig,
-  CircleChevronDown,
-  CircleAlert,
-  OctagonX,
-} from "lucide-react";
+import { CircleCheckBig, CircleChevronDown, CircleAlert, OctagonX, X } from "lucide-react";
 
 const toastStyles = {
   success: {
@@ -25,22 +20,15 @@ const toastStyles = {
   },
 };
 
-const showToast = (
-  type: keyof typeof toastStyles,
-  message: string
-) => {
+const showToast = (type: keyof typeof toastStyles, message: string) => {
+
   const { border, icon } = toastStyles[type];
 
-  toast.custom(() => (
-    <div
-      className={`flex items-center gap-4 bg-white shadow-lg rounded-lg p-4 border-l-4 ${border} min-w-[300px]`}
-    >
+  toast.custom((toastId) => (
+    <div className={`flex items-center gap-4 bg-white shadow-lg rounded-lg p-4 border-l-4 ${border} min-w-[300px]`}>
       {icon}
 
-      <div>
-        <p className="font-semibold text-text-body">
-          {message}
-        </p>
+      <div><p className="font-semibold text-text-body">{message}</p>
 
         <p className="text-sm text-gray-500">
           {type === "success" && "Successfully completed"}
@@ -49,6 +37,15 @@ const showToast = (
           {type === "warning" && "Please check this"}
         </p>
       </div>
+
+      <button
+        type="button"
+        onClick={() => toast.dismiss(toastId)}
+        className="text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+        aria-label="Close notification"
+      >
+        <X size={18} />
+      </button>
     </div>
   ));
 };
