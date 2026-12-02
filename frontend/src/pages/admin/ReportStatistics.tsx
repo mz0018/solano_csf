@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Select } from "../../ui/form/Select";
-import { useCaptureChart } from "../../hooks/useCaptureChart";
+// import { useCaptureChart } from "../../hooks/useCaptureChart";
+import { handleCaptureChartUtils } from "../../utils/handleCaptureChartUtils";
 import { BtnGenerateReport } from "../../components/buttons/BtnGenerateReport";
 import { FeedbackStatisticTable } from "../../components/Tables/FeedbackStatisticTable";
 import { useQueryGetOfficeListHook } from "../../hooks/hr_office_admin/useQueryGetOfficeListHook";
@@ -11,7 +12,7 @@ const ReportStatistics = () => {
     const [dateFrom, setDateFrom] = useState<string>("");
     const [officeCode, setOfficeCode] = useState<string>("");
     const chartRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const { handleCapture, isCapturing } = useCaptureChart();
+    // const { handleCapture, isCapturing } = useCaptureChart();
 
     const { data: offices, isPending: officeLoading } = useQueryGetOfficeListHook();
     const { data: stats, isLoading, error } = useQueryGetReportStatisticsByDateHook(officeCode, dateFrom, dateTo);
@@ -103,8 +104,8 @@ const ReportStatistics = () => {
                 {stats && stats.totalFeedbacks > 0 && (
                     <div className="w-full sm:w-auto">
                         <BtnGenerateReport
-                            isCapturing={isCapturing}
-                            handleCapture={handleCapture}
+                            // isCapturing={isCapturing}
+                            handleCapture={handleCaptureChartUtils}
                             chartRefs={chartRefs}
                             feedback={stats.feedbacks}
                             selectedOfficeName={stats.office?.name ?? ""}

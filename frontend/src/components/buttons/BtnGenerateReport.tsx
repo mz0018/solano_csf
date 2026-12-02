@@ -30,7 +30,7 @@ export interface FeedbackItem {
 }
 
 interface BtnGenerateReportProps {
-  isCapturing: boolean
+  // isCapturing: boolean
   handleCapture: HandleCapture
   chartRefs: ChartRefs
   feedback: FeedbackItem[]
@@ -41,7 +41,7 @@ interface BtnGenerateReportProps {
   services: { service: string; type: string }[]
 }
 
-export const BtnGenerateReport = ({ isCapturing, handleCapture, chartRefs, feedback, selectedOfficeName, selectedDateFrom, selectedDateTo, serviceTransactions, services }: BtnGenerateReportProps) => {
+export const BtnGenerateReport = ({ handleCapture, chartRefs, feedback, selectedOfficeName, selectedDateFrom, selectedDateTo, serviceTransactions, services }: BtnGenerateReportProps) => {
 
   const { downloadDocument } = useGenerateDocumentHook()
 
@@ -64,11 +64,11 @@ export const BtnGenerateReport = ({ isCapturing, handleCapture, chartRefs, feedb
     <AdminButton 
       icon="/icons/download.svg"
       iconAlt="Download"
-      disabled={isCapturing} 
+      // disabled={isCapturing} 
       onClick={onClick} 
       className="bg-[#003566] border border-[#FFC300] text-[#FFD60A] transition-colors duration-200 hover:bg-[#004080] hover:border-[#FFD60A] font-semibold sm:ml-auto sm:w-auto whitespace-nowrap"
     >
-      {isCapturing ? "Generating..." : "Generate Report"}
+      Generate Report
     </AdminButton>
     </>
   )
