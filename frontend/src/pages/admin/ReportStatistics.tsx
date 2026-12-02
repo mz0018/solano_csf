@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { Select } from "../../ui/form/Select";
-// import { useCaptureChart } from "../../hooks/useCaptureChart";
 import { handleCaptureChartUtils } from "../../utils/handleCaptureChartUtils";
 import { BtnGenerateReport } from "../../components/buttons/BtnGenerateReport";
 import { FeedbackStatisticTable } from "../../components/Tables/FeedbackStatisticTable";
@@ -12,7 +11,6 @@ const ReportStatistics = () => {
     const [dateFrom, setDateFrom] = useState<string>("");
     const [officeCode, setOfficeCode] = useState<string>("");
     const chartRefs = useRef<(HTMLDivElement | null)[]>([]);
-    // const { handleCapture, isCapturing } = useCaptureChart();
 
     const { data: offices, isPending: officeLoading } = useQueryGetOfficeListHook();
     const { data: stats, isLoading, error } = useQueryGetReportStatisticsByDateHook(officeCode, dateFrom, dateTo);

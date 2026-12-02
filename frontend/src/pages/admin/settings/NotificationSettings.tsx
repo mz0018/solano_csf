@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Bell } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
 
 import { useSocket } from "../../../hooks/useSocket";
-import { CSFCustomToaster } from "../../../utils/Toaster";
+import { useQueryClient } from "@tanstack/react-query";
+import { CSFCustomToaster } from "../../../components/CSFCustomToaster";
 import { useQueryGetUserNotificationHook } from "../../../hooks/office_admin/useQueryGetUserNotificationHook";
 
 const NotificationSettings = () => {

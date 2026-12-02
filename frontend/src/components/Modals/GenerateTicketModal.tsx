@@ -1,11 +1,11 @@
 import { useState } from "react"
 import { Input } from "../../ui/form/Input"
 import { Select } from "../../ui/form/Select"
-import { printQr } from "../../utils/printQr"
 import { Button } from "../../ui/form/Buttons"
 import { ModalUI } from "../../ui/form/ModalUI"
 import { ErrorText } from "../../ui/form/ErrorText"
 import { AdminButton } from "../../ui/form/AdminButton"
+import { handleQRPrintingUtils } from "../../utils/handleQRPrintingUtils"
 import { useMutateGenerateTicketHook } from "../../hooks/head_office_admin/useMutateGenerateTicketHook"
 import { useQueryGetListOfServicesByOfficeHook } from "../../hooks/head_office_admin/useQueryGetListOfServicesByOfficeHook"
 import { useQueryGetChildServicesByParentHook } from "../../hooks/head_office_admin/useQueryGetChildServicesByParentHook"
@@ -120,7 +120,7 @@ export const GenerateTicketModal = ({ isModalOpen, setIsModalOpen }: GenerateTic
         activeQr ? (
           <Button
             onClick={() => {
-              printQr(activeQr.qrCode, activeQr.ticket.code, activeQr.ticket.officeCode)
+              handleQRPrintingUtils(activeQr.qrCode, activeQr.ticket.code, activeQr.ticket.officeCode)
               handleClose()
             }}
             className="w-full bg-[#003566] border border-[#FFC300] text-[#FFD60A] transition-colors duration-200 hover:bg-[#004080] hover:border-[#FFD60A] font-semibold whitespace-nowrap"

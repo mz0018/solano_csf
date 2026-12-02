@@ -1,8 +1,5 @@
-export const printQr = (
-  qrCode: string,
-  ticketCode: string,
-  officeCode: string
-) => {
+export const handleQRPrintingUtils = (qrCode: string, ticketCode: string, officeCode: string) => {
+  
   const printWindow = window.open("", "_blank", "width=500,height=300")
 
   if (!printWindow) return

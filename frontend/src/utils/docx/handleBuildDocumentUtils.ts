@@ -18,7 +18,7 @@ import { Document, Header, Footer, Paragraph, ImageRun, AlignmentType, TextRun, 
 
 import type { DocxInputRequest } from "../../types/DocxTypes";
 
-export const buildDocument = async (request: DocxInputRequest) => {
+export const handleBuildDocumentUtils = async (request: DocxInputRequest) => {
 
   const { chartImages, feedback, selectedOfficeName, selectedDateFrom, selectedDateTo, serviceTransactions, services } = request;
   const [addressChart, affiliationChart, ageGroupChart, employmentChart, genderChart] = chartImages;

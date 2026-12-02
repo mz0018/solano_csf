@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- App entry point; pages are defined in separate files. */
 import { StrictMode, Suspense, lazy } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
@@ -5,7 +6,7 @@ import './index.css'
 import './i18n/config.ts'
 import App from './App.tsx'
 
-import ProtectedRoutes from './utils/ProtectedRoutes.tsx'
+import ProtectedRoutes from './components/ProtectedRoutes.tsx'
 
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.tsx'

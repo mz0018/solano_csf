@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CSFCustomToaster } from '../../utils/Toaster';
+import { CSFCustomToaster } from '../../components/CSFCustomToaster';
 import { updateUserPasswordService } from '../../services/OfficeAdminService';
 
 export const useMutateChangePasswordHook = () => {

@@ -1,4 +1,4 @@
-export const saveDocument = (lockedBlob: Blob, filename: string) => {
+export const handleDownloadDocumentUtils = (lockedBlob: Blob, filename: string) => {
 
     const url = URL.createObjectURL(lockedBlob);
 

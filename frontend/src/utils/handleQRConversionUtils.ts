@@ -1,7 +1,7 @@
 import QRCode from 'qrcode'
 import type { NewTicketResponse } from '../types/HeadOfficeAdminType'
 
-export const convertToQuickResponseCodeHelper = async (data: NewTicketResponse[]) => {
+export const handleQRConversionUtils = async (data: NewTicketResponse[]) => {
 
     const websiteUrl = import.meta.env.VITE_WEBSITE_URL
 

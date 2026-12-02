@@ -1,4 +1,4 @@
-export const  Barangays = [
+export const  barangaysMock = [
     { title: "Bagahabag" },
     { title: "Bangaan" },
     { title: "Bangar" },

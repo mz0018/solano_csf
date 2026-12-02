@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Input } from "../ui/form/Input"
 import { Select } from "../ui/form/Select"
 import { useTranslation } from "react-i18next";
-import { Barangays } from "../utils/barangays";
 import { CsfFormUI } from "../ui/form/CsfFormUI"
 import { useFeedback } from "../hooks/useFeedback";
+import { barangaysMock } from "../mocks/barangays.mock";
 import { ArrowLeft, ArrowRightToLine } from "lucide-react";
 import { PhilippineStandardGeographicCodeDropdown } from "../components/Dropdowns/PhilippineStandardGeographicCodeDropdown";
 
@@ -57,7 +57,7 @@ export const AddressForm = ({ onNext, onBack }: Pick<FeedbackFormButtons, "onNex
                         <label htmlFor="barangay" className="text-sm text-[var(--theme-text)] mb-2 block">{t("feedback.address.barangayLabel")}</label>
                         <Select id="barangay" name="barangay" value={barangay} onChange={(e) => setBarangay(e.target.value)} className="w-full">
                             <option value="">{t("feedback.address.barangayPlaceholder")}</option>
-                            {Barangays.map((b) => (
+                            {barangaysMock.map((b) => (
                                 <option key={b.title} value={b.title}>{b.title}</option>
                             ))}
                         </Select>

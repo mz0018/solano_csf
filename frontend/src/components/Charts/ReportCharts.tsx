@@ -11,7 +11,7 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
-import { CustomLegend } from "../../utils/CustomLegend";
+import { CustomLegend } from "../CustomLegend";
 import type { FeedbackItem } from "../buttons/BtnGenerateReport";
 
 type Client = {

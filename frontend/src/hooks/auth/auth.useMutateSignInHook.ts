@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthorize } from '../useAuthorize';
 import { useMutation } from '@tanstack/react-query';
-import { CSFCustomToaster } from '../../utils/Toaster';
 import { signInService } from '../../services/auth/auth.service';
-import { getRoleBasedNavigationPath } from '../../utils/getRoleBasedNavigationPath';
+import { CSFCustomToaster } from '../../components/CSFCustomToaster';
+import { handleGetRoleBasedNavigationPathUtils } from '../../utils/handleGetRoleBasedNavigationPathUtils';
 
 import type { SignInRequest } from '../../types/AuthorizeTypes';
 
@@ -18,7 +18,7 @@ export const useMutateSignInHook = () => {
         onSuccess: async (data) => {
             await verifyAuth();
 
-            const path = getRoleBasedNavigationPath(data.role);
+            const path = handleGetRoleBasedNavigationPathUtils(data.role);
             navigate(path);
 
             CSFCustomToaster.success(data.message);

@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 
-export const lockAllTables = async (blob: Blob): Promise<Blob> => {
+export const handleLockAllTablesUtils = async (blob: Blob): Promise<Blob> => {
   const zip = await JSZip.loadAsync(blob);
   const file = zip.file("word/document.xml");
 

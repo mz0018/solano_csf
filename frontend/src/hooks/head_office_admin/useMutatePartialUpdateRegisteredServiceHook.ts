@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useQueryClient } from '@tanstack/react-query';
-import { CSFCustomToaster } from '../../utils/Toaster';
+import { CSFCustomToaster } from '../../components/CSFCustomToaster';
 import { updateRegisteredOfficeServiceService } from '../../services/HeadOfficeAdminService';
 
 import type { UpdatePartialServiceRequest } from '../../types/HeadOfficeAdminType';

@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import { CSFCustomToaster } from '../../utils/Toaster';
 import { signUpService } from '../../services/auth/auth.service';
+import { CSFCustomToaster } from '../../components/CSFCustomToaster';
 
 import type { SignUpRequest } from '../../types/AuthorizeTypes';
 

@@ -1,6 +1,6 @@
 import { Outlet, Navigate } from 'react-router-dom'
 import { useAuthorize } from '../hooks/useAuthorize'
-import { Loader } from '../components/Loader'
+import { Loader } from './Loader'
 
 const ProtectedRoutes = () => {
   const { user, loading } = useAuthorize()

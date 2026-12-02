@@ -1,13 +1,13 @@
 
+import { InlineLoader } from "../Loader";
 import { useState, useEffect } from "react";
 import { TableUI } from "../../ui/form/TableUI";
 import { ErrorText } from "../../ui/form/ErrorText";
-import { ViewFeedbackModal } from "../Modals/ViewFeedbackModal";
+import { CSFCustomToaster } from "../CSFCustomToaster";
 import { PaginationUI } from "../../ui/form/PaginationUI";
-import { InlineLoader } from "../Loader";
-import { CSFCustomToaster } from "../../utils/Toaster";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import notFoundReport from "../../assets/not-found-report.json";
+import { ViewFeedbackModal } from "../Modals/ViewFeedbackModal";
 import { useQueryGetActiveQueueHook } from "../../hooks/office_admin/useQueryGetActiveQueueHook";
 
 export interface ActiveQueueDateTableProps {
@@ -17,13 +17,15 @@ export interface ActiveQueueDateTableProps {
 
 export const ActiveQueueDateTable = ({ onDateChange, statusFilter = "" }: ActiveQueueDateTableProps) => {
   const [page, setPage] = useState<number>(1);
-  const { data, isLoading, isError, error } = useQueryGetActiveQueueHook(page, statusFilter);
+  const [previousStatusFilter, setPreviousStatusFilter] = useState(statusFilter);
+  if (statusFilter !== previousStatusFilter) {
+    setPreviousStatusFilter(statusFilter);
+    setPage(1);
+  }
+
   const [feedbackModalOpen, setFeedbackModalOpen] = useState<boolean>(false);
   const [selectedFeedback, setSelectedFeedback] = useState<string | null>(null);
-
-  useEffect(() => {
-    setPage(1);
-  }, [statusFilter]);
+  const { data, isLoading, isError, error } = useQueryGetActiveQueueHook(page, statusFilter);
 
   useEffect(() => {
     if (data?.date) {
@@ -31,9 +33,7 @@ export const ActiveQueueDateTable = ({ onDateChange, statusFilter = "" }: Active
     }
   }, [data?.date, onDateChange]);
 
-  const statusLabel = !statusFilter
-    ? "All statuses"
-    : `${statusFilter.charAt(0).toUpperCase()}${statusFilter.slice(1)}`;
+  const statusLabel = !statusFilter ? "All statuses" : `${statusFilter.charAt(0).toUpperCase()}${statusFilter.slice(1)}`;
 
   const total = statusFilter
     ? data?.status?.[
