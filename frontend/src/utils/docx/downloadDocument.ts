@@ -1,0 +1,15 @@
+export const saveDocument = (lockedBlob: Blob, filename: string) => {
+
+    const url = URL.createObjectURL(lockedBlob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = filename;
+
+    document.body.appendChild(a);
+    a.click();
+
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+};

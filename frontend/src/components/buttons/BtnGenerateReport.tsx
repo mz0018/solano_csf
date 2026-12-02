@@ -1,5 +1,5 @@
 import { AdminButton } from "../../ui/form/AdminButton"
-import { useGenerateDocx } from "../../hooks/useGenerateDocx"
+import { useGenerateDocumentHook } from "../../hooks/docx/useGenerateDocumentHook"
 
 type ChartRefs = React.RefObject<(HTMLDivElement | null)[]>
 type HandleCapture = (refs: (HTMLDivElement | null)[]) => Promise<string[]>
@@ -42,12 +42,13 @@ interface BtnGenerateReportProps {
 }
 
 export const BtnGenerateReport = ({ isCapturing, handleCapture, chartRefs, feedback, selectedOfficeName, selectedDateFrom, selectedDateTo, serviceTransactions, services }: BtnGenerateReportProps) => {
-  const { downloadDocx } = useGenerateDocx()
+
+  const { downloadDocument } = useGenerateDocumentHook()
 
   const onClick = async () => {
     const images = await handleCapture(chartRefs.current)
     if (images.length === 0) return alert("No charts captured")
-    await downloadDocx({ 
+    await downloadDocument({ 
       chartImages: images,
       feedback,
       selectedOfficeName,
