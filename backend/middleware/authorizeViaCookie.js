@@ -35,7 +35,7 @@ export const authorizeViaCookie = async (req, res, next) => {
             { expiresIn: getJwtExpiresIn() }
         )
         res.cookie('authToken', newToken, {
-            httpOnly: false,
+            httpOnly: true,
             secure: false,
             sameSite: 'Lax',
             maxAge: getAuthCookieMaxAge(),

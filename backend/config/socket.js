@@ -1,4 +1,4 @@
-
+import { parse } from 'cookie'
 import { Server } from 'socket.io'
 import { verifyToken } from '../middleware/authorizeViaCookie.js'
 
@@ -11,7 +11,9 @@ export const initializeSocket = (httpServer, corsOrigins) => {
   })
 
   io.use(async (socket, next) => {
-    const token = socket.handshake.auth.token || socket.handshake.headers.cookie ?.split('authToken=')[1] ?.split(';')[0]
+    // const token = socket.handshake.auth.token || socket.handshake.headers.cookie ?.split('authToken=')[1] ?.split(';')[0]
+    const cookies = parse(socket.handshake.headers.cookie || '')
+    const token = socket.handshake.auth.token || cookies.authToken;
 
     if (!token) {
       return next(new Error('Authentication failed'))

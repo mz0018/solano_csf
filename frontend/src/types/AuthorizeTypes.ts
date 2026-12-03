@@ -34,3 +34,19 @@ export type SignUpRequest = {
   officeCode: string;
   role: 'office_admin' | 'hr_admin' | 'super_admin' | 'head_office_admin';
 }
+
+/**verifyAuthSessionService */
+export type VerifyAuthSessionResponse = {
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    userName: string;
+    officeCode?: string;
+    role: string;
+    tokenVersion: number;
+    iat: number;
+    exp: number;
+  };
+}
+

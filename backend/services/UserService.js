@@ -102,22 +102,26 @@ class UserService {
     async signoutUser(req) {
         const token = req.cookies.authToken
 
+        console.log('Fetch token 200: ', token)
+
         if (!token) {
             console.log('Token not found')
             return
         }
 
-        try {
-            const decoded = jwt.decode(token)
-            if (!decoded || !decoded.id) return
-            const user = await User.findById(decoded.id)
-            if (user) {
-                user.tokenVersion = 0
-                await user.save()
-            }
-        } catch (err) {
-            // ignore
+        const decoded = jwt.decode(token)
+
+        if (!decoded || !decoded.id) {
+            return
         }
+        
+        const user = await User.findById(decoded.id)
+
+        if (user && (decoded.tokenVersion || 0) === (user.tokenVersion || 0)) {
+            user.tokenVersion = 0
+            await user.save()
+        }
+        
     }
 
     async recordLogin(user, req, success) {

@@ -1,7 +1,8 @@
 import type { 
     SignInRequest, 
     SignInResponse,
-    SignUpRequest, 
+    SignUpRequest,
+    VerifyAuthSessionResponse,
 } from '../../types/AuthorizeTypes';
 
 export const signInService = async (request: SignInRequest): Promise<SignInResponse> => {
@@ -43,3 +44,43 @@ export const signUpService = async (request: SignUpRequest) => {
         throw err;
     }
 }
+
+export const signOutService = async () => {
+    try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signout`, { 
+            method: 'POST', 
+            credentials: 'include' 
+        })
+
+        if (!res.ok) {
+            throw new Error((await res.json()).message || 'Failed to sign-out on service')
+        }
+
+        return res.json();
+    } catch (err) {
+        console.error('Sign-out service error:', err)
+        throw err;
+    }
+}
+
+export const verifyAuthSessionService = async (): Promise<VerifyAuthSessionResponse | null> => {
+    try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/verify`, {
+            credentials: 'include'
+        })
+
+        if (res.status === 401) {
+            return null;
+        }
+
+        if (!res.ok) {
+            throw new Error((await res.json()).message || 'Failed to verify session on service')
+        }
+
+        return res.json();
+    } catch (err) {
+        console.error('Verify authorized session service error:', err);
+        throw err;
+    }
+}
+

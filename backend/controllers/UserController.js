@@ -34,7 +34,7 @@ class UserController {
             const decoded = jwt.verify(token, process.env.JWT_SECRET)
 
             res.cookie('authToken', token, {
-                httpOnly: false, // Set to true in production with HTTPS
+                httpOnly: true, // Set to true in production with HTTPS
                 secure: false,
                 sameSite: 'Lax',
                 maxAge: getAuthCookieMaxAge(),
