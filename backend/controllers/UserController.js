@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 import UserService from '../services/UserService.js'
-import { getAuthCookieMaxAge } from '../config/auth.js'
+import { getAuthCookieMaxAge, SESSION_DURATION_ENV } from '../config/auth.js'
 class UserController {
 
     verifyUser = async (req, res, next) => {
@@ -49,6 +49,49 @@ class UserController {
                 officeCode: decoded.officeCode
             })
             
+        } catch (error) {
+            next(error)
+        }
+    }
+
+    refactorSignInUser = async (req, res, next) => {
+        try {
+            // 1. receive credentials from frontend
+            const credentials = req.body;
+
+            // 2. call signin service and receive the token
+            const result = await UserService.refactorSignInUserService(credentials)
+
+            // 3. extract returned values
+            const { token, userName, role, officeCode } = result
+
+            // 4. set authentication cookie
+            res.cookie('authToken', token, {
+                httpOnly: true,
+                secure: false,
+                sameSite: 'Lax',
+                maxAge: SESSION_DURATION_ENV(),
+                path: '/'
+            })
+
+            // 5. send successful response
+            return res.status(200).json({
+                message: 'Sign-in successful',
+                userName,
+                role,
+                officeCode
+            })
+
+        } catch (error) {
+            next(error)
+        }
+    }
+
+    refactorSignoutUser = async (req, res, next) => {
+        try {
+            await UserService.refactorSignoutUser(req)
+            res.clearCookie('authToken', { path: '/' })
+            res.status(200).json({ message: 'Logout successful' })
         } catch (error) {
             next(error)
         }

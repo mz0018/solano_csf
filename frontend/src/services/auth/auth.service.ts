@@ -7,7 +7,14 @@ import type {
 
 export const signInService = async (request: SignInRequest): Promise<SignInResponse> => {
     try {
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signin`, {
+        // const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signin`, {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     credentials: 'include',
+        //     body: JSON.stringify(request)
+        // })
+
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/refactor/signin`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -47,7 +54,12 @@ export const signUpService = async (request: SignUpRequest) => {
 
 export const signOutService = async () => {
     try {
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signout`, { 
+        // const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signout`, { 
+        //     method: 'POST', 
+        //     credentials: 'include' 
+        // })
+
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/refactor/signout`, { 
             method: 'POST', 
             credentials: 'include' 
         })

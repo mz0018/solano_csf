@@ -5,7 +5,8 @@ import argon2 from 'argon2'
 import jwt from 'jsonwebtoken'
 import ErrorController from '../controllers/ErrorController.js'
 import { recordFailedSigninAttempt } from '../middleware/signinRateLimiter.js'
-import { getJwtExpiresIn } from '../config/auth.js'
+import { SESSION_DURATION_ENV } from '../config/auth.js'
+import { randomUUID } from 'node:crypto'
 
 class UserService {
     
@@ -93,10 +94,110 @@ class UserService {
                 tokenVersion: user.tokenVersion 
             },
             process.env.JWT_SECRET,
-            { expiresIn: getJwtExpiresIn() }
+            { expiresIn: Math.ceil(SESSION_DURATION_ENV()/1000) }
         )
 
         return token
+    }
+
+    async refactorSignInUserService(credentials) {
+        const { userName, password } = credentials
+
+        //1. Find the User
+        const user = await User.findOne({ userName })
+        if (!user) throw new ErrorController('Invalid username or password', 401)
+
+        //2. Verify password using argon2
+        const isPasswordValid = await argon2.verify(user.password, password)
+        if (!isPasswordValid) throw new ErrorController('Invalid username or password', 401)
+
+        //3. check whether the account is active
+        const isAccountStatus = user.status
+        if (isAccountStatus !== 'active') throw new ErrorController('Invalid username or password', 423)
+
+        //4. check whether an existing session is still valid
+        const now = new Date()
+        const isSessionValid = user.activeSessionId && user.sessionExpiresAt && user.sessionExpiresAt > now
+        if (isSessionValid) throw new ErrorController('You are already logged in on another device', 409)
+
+        //5. Generate a unique session ID
+        const generatedSessionId = randomUUID()
+        const sessionWillExpireAt = new Date(now.getTime() + SESSION_DURATION_ENV())
+
+        //6. Save the session in mongoDB
+        const activeUser = await User.findOneAndUpdate(
+            //first parameter (Filter)
+            {
+                _id: user._id,
+                status: 'active',
+                $or: [
+                    //at least ONE of these conditions must be true
+                    { activeSessionId: null },
+                    { sessionExpiresAt: null },
+                    { sessionExpiresAt: { $lte: now } },
+                ]
+            },
+            //second parameter (Update the user)
+            {
+                $set: {
+                    activeSessionId: generatedSessionId,
+                    sessionExpiresAt: sessionWillExpireAt
+                }
+            },
+            //third parameter (return the new user document instead of the old one)
+            { returnDocument: 'after' }
+        )
+
+        if (!activeUser) throw new ErrorController('You are already logged in on another device', 409)
+
+        //7. Generate the JWT.
+        const token = jwt.sign(
+            {
+                id: activeUser._id,
+                userName: activeUser.userName,
+                firstName: activeUser.firstName,
+                lastName: activeUser.lastName,
+                role: activeUser.role,
+                officeCode: activeUser.officeCode,
+                sessionId: generatedSessionId,
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: Math.ceil(SESSION_DURATION_ENV()/1000) }
+        )
+
+        return { 
+            token, 
+            userName: activeUser.userName, 
+            role: activeUser.role, 
+            officeCode: activeUser.officeCode,
+        } 
+    }
+
+    async refactorSignoutUser(req) {
+        const token = req.cookies.authToken
+
+        if (!token) throw new ErrorController('Unauthorized: No token provided', 401)
+
+        const decodedToken = jwt.verify(token, process.env.JWT_SECRET)
+
+        const { id, sessionId } = decodedToken
+
+        const signOutUser = await User.findOneAndUpdate(
+            {
+                _id: id,
+                activeSessionId: sessionId
+            },
+            {
+                $set: {
+                    activeSessionId: null,
+                    sessionExpiresAt: null,
+                }
+            },
+            { returnDocument: 'after' }
+        )
+
+        if (!signOutUser) throw new ErrorController('Session is already invalid or expired', 401)
+        return { message: 'Successful logged out' }
     }
 
     async signoutUser(req) {
