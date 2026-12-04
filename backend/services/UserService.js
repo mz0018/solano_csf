@@ -4,7 +4,6 @@ import Notification from '../models/notification.model.js'
 import argon2 from 'argon2'
 import jwt from 'jsonwebtoken'
 import ErrorController from '../controllers/ErrorController.js'
-import { recordFailedSigninAttempt } from '../middleware/signinRateLimiter.js'
 import { SESSION_DURATION_ENV } from '../config/auth.js'
 import { randomUUID } from 'node:crypto'
 

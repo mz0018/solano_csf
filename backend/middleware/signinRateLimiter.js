@@ -34,26 +34,3 @@ export const signinRateLimiter = (req, res, next) => {
 
     next()
 }
-
-export const recordFailedSigninAttempt = (req) => {
-    const ip =
-        req.headers['x-forwarded-for']?.split(',')[0] ||
-        req.ip ||
-        req.socket.remoteAddress
-
-    const now = Date.now()
-    const record = attempts.get(ip)
-
-    if (!record || now >= record.resetTime) {
-        attempts.set(ip, {
-            count: 1,
-            resetTime: now + WINDOW_MS,
-        })
-
-        return
-    }
-
-    record.count++
-    attempts.set(ip, record)
-}
-

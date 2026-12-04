@@ -4,9 +4,13 @@ import { Outlet } from 'react-router-dom'
 import { SidebarUI } from '../ui/SidebarUI'
 import { useAuthorize } from '../hooks/useAuthorize'
 import { AdminNavbar } from '../components/Navbar/AdminNavbar'
+import { useMonitorUserActivityHook } from '../hooks/useMonitorUserActivityHook'
 
 const AdminLayout = () => {
   const { user } = useAuthorize()
+
+  useMonitorUserActivityHook()
+
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('sidebar-collapsed')
