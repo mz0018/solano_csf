@@ -1,6 +1,5 @@
-import jwt from 'jsonwebtoken'
 import UserService from '../services/UserService.js'
-import { getAuthCookieMaxAge, SESSION_DURATION_ENV } from '../config/auth.js'
+import { SESSION_DURATION_ENV } from '../config/auth.js'
 class UserController {
 
     verifyUser = async (req, res, next) => {
@@ -25,42 +24,13 @@ class UserController {
         }
     }
 
-    signinUser = async (req, res, next) => {
-        try {
-            const credentials = req.body
-
-            const token = await UserService.signinUser({ ...credentials, req })
-
-            const decoded = jwt.verify(token, process.env.JWT_SECRET)
-
-            res.cookie('authToken', token, {
-                httpOnly: true, // Set to true in production with HTTPS
-                secure: false,
-                sameSite: 'Lax',
-                maxAge: getAuthCookieMaxAge(),
-                path: '/'
-            })
-
-            res.status(200).json({
-                message: 'Successfully signed in!',
-                // token,
-                user: credentials.userName,
-                role: decoded.role,
-                officeCode: decoded.officeCode
-            })
-            
-        } catch (error) {
-            next(error)
-        }
-    }
-
-    refactorSignInUser = async (req, res, next) => {
+    signInUserController = async (req, res, next) => {
         try {
             // 1. receive credentials from frontend
             const credentials = req.body;
 
             // 2. call signin service and receive the token
-            const result = await UserService.refactorSignInUserService(credentials)
+            const result = await UserService.signInUserService(credentials)
 
             // 3. extract returned values
             const { token, userName, role, officeCode } = result
@@ -87,19 +57,9 @@ class UserController {
         }
     }
 
-    refactorSignoutUser = async (req, res, next) => {
+    signOutUserController = async (req, res, next) => {
         try {
-            await UserService.refactorSignoutUser(req)
-            res.clearCookie('authToken', { path: '/' })
-            res.status(200).json({ message: 'Logout successful' })
-        } catch (error) {
-            next(error)
-        }
-    }
-
-    signoutUser = async (req, res, next) => {
-        try {
-            await UserService.signoutUser(req)
+            await UserService.signoutUserService(req)
             res.clearCookie('authToken', { path: '/' })
             res.status(200).json({ message: 'Logout successful' })
         } catch (error) {

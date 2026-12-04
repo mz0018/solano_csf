@@ -18,8 +18,6 @@ export const useMutateSignInHook = () => {
         onSuccess: async (data) => {
             await verifyAuth();
 
-            console.log(data);
-
             const path = handleGetRoleBasedNavigationPathUtils(data.role);
             navigate(path);
 

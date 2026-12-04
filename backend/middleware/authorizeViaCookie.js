@@ -72,11 +72,15 @@ export const authorizeViaCookie = async (req, res, next) => {
         next()
 
     } catch (error) {
-        console.error('Authorize Via Cookie Error: ', error)
+        if (error.statusCode === 401) {
+            console.log(`Authentication ended: ${error.message}`)
+        } else {
+            console.error('Authorize Via Cookie Error:', error)
+        }
+
         next(error)
     }
 }
-
 
 export const verifyToken = async (token) => {
     if (!token) throw new ErrorController('Unauthorized', 401)

@@ -50,57 +50,7 @@ class UserService {
         
     }
 
-    async signinUser(credentials) {
-        const { userName, password } = credentials
-
-        const user = await User.findOne({ userName })
-
-        if (!user) {
-            recordFailedSigninAttempt(credentials.req)
-            throw new ErrorController('Invalid username or password', 401)
-        }
-
-        if (user.status === 'inactive') {
-            recordFailedSigninAttempt(credentials.req)
-            await this.recordLogin(user, credentials.req, false)
-            throw new ErrorController('Invalid username or password', 423)
-        }
-
-        const isPasswordValid = await argon2.verify(user.password, password)
-
-        if (!isPasswordValid) {
-            recordFailedSigninAttempt(credentials.req)
-            await this.recordLogin(user, credentials.req, false)
-            throw new ErrorController('Invalid username or password', 401)
-        }
-
-        if (user.tokenVersion > 0) {
-            throw new ErrorController('You are already logged in on another device', 409)
-        }
-
-        user.tokenVersion += 1
-        await user.save()
-
-        await this.recordLogin(user, credentials.req, true)
-
-        const token = jwt.sign(
-            { 
-                id: user._id, 
-                firstName: user.firstName, 
-                lastName: user.lastName, 
-                userName: user.userName, 
-                role: user.role, 
-                officeCode: user.officeCode, 
-                tokenVersion: user.tokenVersion 
-            },
-            process.env.JWT_SECRET,
-            { expiresIn: Math.ceil(SESSION_DURATION_ENV()/1000) }
-        )
-
-        return token
-    }
-
-    async refactorSignInUserService(credentials) {
+    async signInUserService(credentials) {
         const { userName, password } = credentials
 
         //1. Find the User
@@ -173,7 +123,7 @@ class UserService {
         } 
     }
 
-    async refactorSignoutUser(req) {
+    async signoutUserService(req) {
         const token = req.cookies.authToken
 
         if (!token) throw new ErrorController('Unauthorized: No token provided', 401)
@@ -198,31 +148,6 @@ class UserService {
 
         if (!signOutUser) throw new ErrorController('Session is already invalid or expired', 401)
         return { message: 'Successful logged out' }
-    }
-
-    async signoutUser(req) {
-        const token = req.cookies.authToken
-
-        console.log('Fetch token 200: ', token)
-
-        if (!token) {
-            console.log('Token not found')
-            return
-        }
-
-        const decoded = jwt.decode(token)
-
-        if (!decoded || !decoded.id) {
-            return
-        }
-        
-        const user = await User.findById(decoded.id)
-
-        if (user && (decoded.tokenVersion || 0) === (user.tokenVersion || 0)) {
-            user.tokenVersion = 0
-            await user.save()
-        }
-        
     }
 
     async recordLogin(user, req, success) {

@@ -17,7 +17,6 @@ const userModel = new mongoose.Schema({
         type: Date,
         default: null
     },
-    // tokenVersion: { type: Number, default: 0 },
     loginHistory: [{
         ip: String,
         userAgent: String,
