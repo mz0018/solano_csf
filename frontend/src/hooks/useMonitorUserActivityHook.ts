@@ -9,6 +9,7 @@ export const useMonitorUserActivityHook = () => {
     const { mutate: monitorUserActivity } = useMutateMonitorUserActivityHook();
 
     const currentStatus = useRef<UserActivityStatusRequest>('active');
+    const DURATION = Number(import.meta.env.VITE_TIMER_MONITOR_ACTIVITY)
 
     useEffect(() => {
         let timer: ReturnType<typeof setTimeout>;
@@ -32,13 +33,13 @@ export const useMonitorUserActivityHook = () => {
             // Restarts monitoring whenever the user interacts
             timer = setTimeout(() => {
                 handleCallVerifyUser('inactive');
-            }, 5000);
+            }, DURATION);
         };
 
         // Start initial inactivity timer
         timer = setTimeout(() => {
             handleCallVerifyUser('inactive');
-        }, 5000);
+        }, DURATION);
 
         // Start listening for user activities
         events.forEach(event => window.addEventListener(event, handleMonitorActivity));
