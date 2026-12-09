@@ -559,6 +559,11 @@ class AdminService {
         return service
     }
 
+    async monitorUserActivityService(status) {
+        console.log('Monitor user activity status: ', status)
+        return status
+    }
+
 }
 
 export default new AdminService

@@ -142,3 +142,6 @@ export interface DetailedFeedbackClient {
   employmentStatus: string;
   address: string;
 }
+
+/**monitorUserActivityStatusService */
+export type UserActivityStatusRequest = 'active' | 'inactive'

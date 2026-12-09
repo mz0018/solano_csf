@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Input } from "../../../ui/form/Input";
-import { useMutateChangePasswordHook } from "../../../hooks/office_admin/useMutateChangePasswordHook";
 import { ErrorText } from "../../../ui/form/ErrorText";
 import { AdminButton } from "../../../ui/form/AdminButton";
+import { useMutateChangePasswordHook } from "../../../hooks/office_admin/useMutateChangePasswordHook";
 
 export const ChangePassword = () => {
   const [currentPassword, setCurrentPassword] = useState<string>("");

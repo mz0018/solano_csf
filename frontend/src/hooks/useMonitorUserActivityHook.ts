@@ -1,50 +1,54 @@
 
-import { useEffect } from 'react';
-import { useAuthorize } from './useAuthorize';
+import { useEffect, useRef } from 'react';
+import { useMutateMonitorUserActivityHook } from './office_admin/useMutateMonitorUserActivityHook';
+
+import type { UserActivityStatusRequest } from '../types/OfficeAdminType';
 
 export const useMonitorUserActivityHook = () => {
 
-    const { verifyAuth } = useAuthorize()
+    const { mutate: monitorUserActivity } = useMutateMonitorUserActivityHook();
+
+    const currentStatus = useRef<UserActivityStatusRequest>('active');
 
     useEffect(() => {
-        let timer: ReturnType<typeof setTimeout>
+        let timer: ReturnType<typeof setTimeout>;
 
-        const handleCallVerifyUser = () => {
-            console.log('Running verify auth now...')
-            verifyAuth()
-        }
-
-        // Detects and logs the user's activity
-        const handleMonitorActivity = (e: Event) => {
-            console.log('User Activity:', e.type);
-
-            clearTimeout(timer)
-
-            timer = setTimeout(() => {
-                handleCallVerifyUser();
-            }, 5000)
-        };
-
-        // List of activities to monitor
         const events = ['click', 'mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'];
 
-        // Start listening for user activities
-        events.forEach((event) => {
-            window.addEventListener(event, handleMonitorActivity);
-        });
+        const handleCallVerifyUser = (status: UserActivityStatusRequest) => {
+            if (currentStatus.current === status) return;
+
+            console.log('Sending status:', status);
+
+            currentStatus.current = status;
+            monitorUserActivity(status);
+        };
+
+        const handleMonitorActivity = () => {
+            clearTimeout(timer);
+
+            handleCallVerifyUser('active');
+
+            // Restarts monitoring whenever the user interacts
+            timer = setTimeout(() => {
+                handleCallVerifyUser('inactive');
+            }, 5000);
+        };
 
         // Start initial inactivity timer
-        timer = setTimeout(handleCallVerifyUser, 5000)
+        timer = setTimeout(() => {
+            handleCallVerifyUser('inactive');
+        }, 5000);
+
+        // Start listening for user activities
+        events.forEach(event => window.addEventListener(event, handleMonitorActivity));
 
         // Stop listening when the component is removed
         return () => {
-            events.forEach((event) => {
-                window.removeEventListener(event, handleMonitorActivity);
-            });
-
-            clearTimeout(timer)
+            events.forEach(event => window.removeEventListener(event, handleMonitorActivity));
+            clearTimeout(timer);
         };
 
-    }, []);
+    }, [monitorUserActivity]);
 
 };

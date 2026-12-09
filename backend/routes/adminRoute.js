@@ -74,6 +74,13 @@ router.post(
     AdminController.addNewService
 )
 
+router.post(
+    '/status',
+    authorizeViaCookie,
+    authorizeViaRole('super_admin', 'office_admin', 'hr_admin', 'head_office_admin'),
+    AdminController.monitorUserActivityController
+)
+
 router.get(
     '/child-services',
     authorizeViaCookie,

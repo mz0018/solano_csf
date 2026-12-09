@@ -7,6 +7,7 @@ import type {
     UserChangePasswordRequest,
     UserChangePasswordResponse,
     DetailedFeedbackByCodeResponse,
+    UserActivityStatusRequest,
 } from '../types/OfficeAdminType';
 
 export const getReportStatisticService = async (page: number = 1, statusFilter: string = ""): Promise<ActiveQueueResponse> => {
@@ -154,6 +155,27 @@ export const updateUserPasswordService = async ({ currentPassword, newPassword}:
 
     } catch (err) {
         console.error('Failed to update user password on service.', err);
+        throw err;
+    }
+}
+
+export const monitorUserActivityStatusService = async (status: UserActivityStatusRequest) => {
+    try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/status`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ status })
+        });
+
+        if (!res.ok) {
+            throw new Error("Failed to monitor user activity status on service.");
+        }
+
+        return res.json();
+
+    } catch (err) {
+        console.error('Failed to monitor user activity status on service.', err);
         throw err;
     }
 }

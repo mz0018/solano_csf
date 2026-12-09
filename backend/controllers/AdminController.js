@@ -128,6 +128,15 @@ class AdminController {
             next(error)
         }
     }
+
+    async monitorUserActivityController(req, res, next) {
+        try {
+            const result = await AdminService.monitorUserActivityService(req.body.status)
+            res.status(200).json(result)
+        } catch (error) {
+            next(error)
+        }
+    }
 }
 
 export default new AdminController()
