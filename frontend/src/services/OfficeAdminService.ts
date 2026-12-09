@@ -8,6 +8,7 @@ import type {
     UserChangePasswordResponse,
     DetailedFeedbackByCodeResponse,
     UserActivityStatusRequest,
+    UserActivityStatusResponse,
 } from '../types/OfficeAdminType';
 
 export const getReportStatisticService = async (page: number = 1, statusFilter: string = ""): Promise<ActiveQueueResponse> => {
@@ -159,7 +160,7 @@ export const updateUserPasswordService = async ({ currentPassword, newPassword}:
     }
 }
 
-export const monitorUserActivityStatusService = async (status: UserActivityStatusRequest) => {
+export const monitorUserActivityStatusService = async (status: UserActivityStatusRequest): Promise<UserActivityStatusResponse> => {
     try {
         const res = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/status`, {
             method: 'POST',

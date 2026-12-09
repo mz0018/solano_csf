@@ -139,7 +139,7 @@ class AdminController {
                 res.clearCookie('authToken', { path: '/' });
             }
 
-            return res.status(200).json({ status });
+            return res.status(200).json({ message: "You've been logout!" });
 
         } catch (error) {
             next(error);

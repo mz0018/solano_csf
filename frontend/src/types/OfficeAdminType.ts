@@ -145,3 +145,6 @@ export interface DetailedFeedbackClient {
 
 /**monitorUserActivityStatusService */
 export type UserActivityStatusRequest = 'active' | 'inactive'
+export type UserActivityStatusResponse = {
+  message: string;
+}

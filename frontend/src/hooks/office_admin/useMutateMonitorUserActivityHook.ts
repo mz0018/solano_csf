@@ -5,12 +5,18 @@ import { monitorUserActivityStatusService } from '../../services/OfficeAdminServ
 import type { UserActivityStatusRequest } from '../../types/OfficeAdminType';
 
 export const useMutateMonitorUserActivityHook = () => {
+
     return useMutation({
         mutationFn: (status: UserActivityStatusRequest) => monitorUserActivityStatusService(status),
 
-        // onSuccess: () => {
-        //     CSFCustomToaster.success('Status sent on backend 201!');
-        // },
+        onSuccess: (data) => {
+            CSFCustomToaster.success(data.message);
+
+            setTimeout(() => {
+                window.location.replace('/signin');
+            }, 2000)
+
+        },
 
         onError: (error: Error) => {
             CSFCustomToaster.error(error.message);
