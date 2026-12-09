@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { CSFCustomToaster } from '../../components/CSFCustomToaster';
+import { CustomSignOutToaster } from '../../components/CustomSignOutToaster';
 import { monitorUserActivityStatusService } from '../../services/OfficeAdminService';
 
 import type { UserActivityStatusRequest } from '../../types/OfficeAdminType';
@@ -10,11 +11,11 @@ export const useMutateMonitorUserActivityHook = () => {
         mutationFn: (status: UserActivityStatusRequest) => monitorUserActivityStatusService(status),
 
         onSuccess: (data) => {
-            CSFCustomToaster.success(data.message);
+            CustomSignOutToaster.message(data.message);
 
             setTimeout(() => {
                 window.location.replace('/signin');
-            }, 2000)
+            }, 5000)
 
         },
 
