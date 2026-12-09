@@ -8,9 +8,9 @@ export const useMutateMonitorUserActivityHook = () => {
     return useMutation({
         mutationFn: (status: UserActivityStatusRequest) => monitorUserActivityStatusService(status),
 
-        onSuccess: () => {
-            CSFCustomToaster.success('Status sent on backend 201!');
-        },
+        // onSuccess: () => {
+        //     CSFCustomToaster.success('Status sent on backend 201!');
+        // },
 
         onError: (error: Error) => {
             CSFCustomToaster.error(error.message);

@@ -1,3 +1,4 @@
+import UserService from '../services/UserService.js'
 import AdminService from '../services/AdminService.js'
 
 class AdminController {
@@ -131,10 +132,17 @@ class AdminController {
 
     async monitorUserActivityController(req, res, next) {
         try {
-            const result = await AdminService.monitorUserActivityService(req.body.status)
-            res.status(200).json(result)
+            const { status } = req.body;
+
+            if (status === 'inactive') {
+                await UserService.signoutUserService(req);
+                res.clearCookie('authToken', { path: '/' });
+            }
+
+            return res.status(200).json({ status });
+
         } catch (error) {
-            next(error)
+            next(error);
         }
     }
 }
