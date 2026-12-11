@@ -1,10 +1,8 @@
 
 export const authorizeItrsOnly = (req, res, next) => {
 
-  // Get the IP address of the connected client
   const clientIP = req.socket.remoteAddress || '';
 
-  // Remove the IPv4-mapped IPv6 prefix if present
   const cleanIP = clientIP.replace('::ffff:', '');
 
   // Get the API key sent by ITRS
@@ -14,7 +12,6 @@ export const authorizeItrsOnly = (req, res, next) => {
   const allowedIP = process.env.ITRS_IP;
   const secretKey = process.env.ITRS_KEY;
 
-  // Check if the IP address is incorrect
   const isInvalidIP = cleanIP !== allowedIP;
 
   // Check if the API key is incorrect
@@ -25,6 +22,5 @@ export const authorizeItrsOnly = (req, res, next) => {
     return res.status(403).json({ ok: false, message: 'Only ITRS can do this' }) 
   }
   
-  // Allow the request to continue
   next();
 };
