@@ -7,6 +7,7 @@ import queueRoute from './routes/queueRoute.js'
 import superAdmin from './routes/superAdminRoute.js'
 import psgcRoute from './routes/psgcRoute.js'
 import connection from './config/connection.js'
+import itrsRoute from './routes/itrsRoute.js'
 
 import { createServer } from 'http'
 import { initializeSocket } from './config/socket.js'
@@ -42,6 +43,7 @@ app.use('/api/admin', adminRoute)
 app.use('/api/queues', queueRoute)
 app.use('/api/superadmin', superAdmin)
 app.use('/api/psgc', psgcRoute)
+app.use('/api/itrs', itrsRoute)
 
 app.use(errorHandler)
 
