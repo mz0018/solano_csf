@@ -5,19 +5,17 @@ dotenv.config()
 
 const PORT = process.env.PORT || 5001
 
+export const csfDB = mongoose.createConnection(process.env.MONGO_URI)
+export const itrsDB = mongoose.createConnection(process.env.ITRS_MONGO_URI)
+
 const connect_to_mongo = async () => {
-    if (!process.env.MONGO_URI) {
-        throw new Error('MONGO_URI is not defined')
-    }
+    await Promise.all([
+        csfDB.asPromise(),
+        itrsDB.asPromise()
+    ])
 
-    try {
-        await mongoose.connect(process.env.MONGO_URI)
-        console.log('MongoDB 200')
-
-    } catch (err) {
-        console.error('Database connection error: ', err)
-        process.exit(1)
-    }
+    console.log('CSF MongoDB connected')
+    console.log('ITRS MongoDB connected')
 }
 
 export default { connect_to_mongo, PORT }
