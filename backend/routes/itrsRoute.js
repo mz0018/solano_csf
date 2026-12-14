@@ -9,8 +9,6 @@ router.post('/ticket', authorizeItrsOnly, async (req, next) => {
     try {
         console.log('Query response: ', req.query)
         console.log('Body response:', req.body) // THE DATA IS HERE
-
-        
         
     } catch (err) {
         next(err)
