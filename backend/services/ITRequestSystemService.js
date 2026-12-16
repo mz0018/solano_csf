@@ -12,22 +12,16 @@ class ITRequestSystemService {
         if (typeof data.code !== 'string') {
             throw new ErrorController('Invalid type of code', 400)
         }
+
+        let itrsOFficeCode
         
         //check what type of code e.g., IT-xxxx-xxxx, MM-xxxx-xxxx, DM-xxxx-xxxx, PM-xxxx-xxxx
         if (data.code.startsWith('IT')) {
-            console.log('IT Code')
+            itrsOFficeCode = 'MMO-IT'
         }
 
-        if (data.code.startsWith('MM')) {
-            console.log('MM Code')
-        }
-
-        if (data.code.startsWith('DM')) {
-            console.log('DM Code')
-        }
-
-        if (data.code.startsWith('PM')) {
-            console.log('PM Code')
+        if (data.code.startsWith('MM') || data.code.startsWith('DM') || data.code.startsWith('PM')) {
+            itrsOFficeCode = 'MMO'
         }
         
         const ticket = await QueueModel.create({
@@ -35,6 +29,7 @@ class ITRequestSystemService {
             selectedChildService: null,
             otherServiceDetail: null,
             officeCode: data.code,
+            code: data.code,
             generatedBy: data.userid
         })
 
