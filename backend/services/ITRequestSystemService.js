@@ -13,25 +13,31 @@ class ITRequestSystemService {
             throw new ErrorController('Invalid type of code', 400)
         }
 
-        let itrsOFficeCode
+        let itrsOfficeCode
         
         //check what type of code e.g., IT-xxxx-xxxx, MM-xxxx-xxxx, DM-xxxx-xxxx, PM-xxxx-xxxx
         if (data.code.startsWith('IT')) {
-            itrsOFficeCode = 'MMO-IT'
-        }
-
-        if (data.code.startsWith('MM') || data.code.startsWith('DM') || data.code.startsWith('PM')) {
-            itrsOFficeCode = 'MMO'
+            itrsOfficeCode = 'MMO-IT'
+        } else if (
+            data.code.startsWith('MM') ||
+            data.code.startsWith('DM') ||
+            data.code.startsWith('PM')
+        ) {
+            itrsOfficeCode = 'MMO'
+        } else {
+            throw new ErrorController('Invalid code prefix', 400)
         }
         
         const ticket = await QueueModel.create({
             selectedService: data.requestid,
             selectedChildService: null,
             otherServiceDetail: null,
-            officeCode: data.code,
+            officeCode: itrsOfficeCode,
             code: data.code,
             generatedBy: data.userid
         })
+
+        console.log(`[ITRS] Ticket saved: ${ticket._id}`)
 
         return ticket
 
