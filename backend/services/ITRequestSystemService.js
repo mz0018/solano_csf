@@ -1,5 +1,5 @@
-import QueueModel from '../models/queue.model' 
-import ErrorController from '../controllers/ErrorController'
+import QueueModel from '../models/queue.model.js' 
+import ErrorController from '../controllers/ErrorController.js'
 
 class ITRequestSystemService {
 

@@ -1,4 +1,4 @@
-import ITRequestSystemService from '../services/ITRequestSystemService'
+import ITRequestSystemService from '../services/ITRequestSystemService.js'
 
 class ITRequestSystemController {
 
