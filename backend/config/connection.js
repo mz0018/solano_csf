@@ -6,11 +6,10 @@ dotenv.config()
 const PORT = process.env.PORT || 5001
 const isProduction = process.env.NODE_ENV === 'production'
 
-export const csfDB = mongoose.createConnection(process.env.MONGO_URI)
 export const itrsDB = isProduction ? mongoose.createConnection(process.env.ITRS_MONGO_URI) : null
 
 const connect_to_mongo = async () => {
-    await csfDB.asPromise()
+    await mongoose.connect(process.env.MONGO_URI)
     console.log('CSF MongoDB connected')
 
     if (itrsDB) {
