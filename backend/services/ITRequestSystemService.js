@@ -1,5 +1,6 @@
 import QueueModel from '../models/queue.model.js' 
 import ErrorController from '../controllers/ErrorController.js'
+import { itrsDB } from '../config/connection.js'
 
 class ITRequestSystemService {
 
@@ -42,7 +43,33 @@ class ITRequestSystemService {
             generatedBy: data.userid
         })
 
+        if (!itrsDB) {
+            throw new ErrorController('ITRS database is not configured', 500)
+        }
+
+        await itrsDB.asPromise()
+        const itrsDatabase = itrsDB.useDb('itrs_rating')
+        const updateResult = await itrsDatabase.db
+            .collection('requests')
+            .updateOne(
+                {
+                    request_code: data.code,
+                    status: 'DONE'
+                },
+                {
+                    $set: { status: 'RATED' }
+                }
+            )
+
+        if (updateResult.matchedCount === 0) {
+            throw new ErrorController(
+                'ITRS request not found or status is not DONE',
+                404
+            )
+        }
+
         console.log(`[ITRS] Ticket saved: ${ticket._id}`)
+        console.log(`[ITRS] Request rated: ${data.code}`)
 
         return ticket
 
